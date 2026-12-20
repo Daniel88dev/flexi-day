@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useAppMode } from "@/lib/use-app-mode";
 
 interface LogoProps {
   size?: number;
@@ -16,6 +19,7 @@ export function Logo({
   className,
   invert = false,
 }: LogoProps) {
+  const appMode = useAppMode();
   const wordmark = (
     <span
       className="font-display font-bold tracking-tight"
@@ -62,7 +66,8 @@ export function Logo({
     </span>
   );
 
-  if (!href) return content;
+  // The landing page carries the price table, so an app sheet's logo leads nowhere.
+  if (!href || (appMode && href === "/")) return content;
   return (
     <Link
       href={href}

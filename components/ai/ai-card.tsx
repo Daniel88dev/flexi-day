@@ -16,6 +16,7 @@ import { aiUsageHref } from "@/lib/api/ai-usage";
 import { useAiSettings } from "@/lib/api/queries";
 import { formatDate } from "@/lib/directory/format";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /**
  * The AI card on the Organization page: the Assistant switch and the AI
@@ -107,11 +108,13 @@ function AssistantControl({
         <div className="rounded-lg bg-[var(--surface-2)] px-4 py-3">
           <p className="text-sm">{copy.comesWithEnterprise}</p>
           {isOwner ? (
-            <Button asChild size="sm" variant="outline" className="mt-2">
-              <Link href="/billing">
-                {settings.plan === "FREE" ? copy.seePlans : copy.seeEnterprise}
-              </Link>
-            </Button>
+            <HiddenInApp>
+              <Button asChild size="sm" variant="outline" className="mt-2">
+                <Link href="/billing">
+                  {settings.plan === "FREE" ? copy.seePlans : copy.seeEnterprise}
+                </Link>
+              </Button>
+            </HiddenInApp>
           ) : null}
         </div>
       ) : null}

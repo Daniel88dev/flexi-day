@@ -16,6 +16,7 @@ import {
 import { useSession, authClient } from "@/lib/auth-client";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { initials } from "@/lib/utils";
+import { HiddenInApp } from "@/components/app-mode";
 
 export function UserMenu() {
   const router = useRouter();
@@ -80,12 +81,14 @@ export function UserMenu() {
               {t.userMenu.organization}
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild className="gap-2 text-sm">
-            <Link href="/billing">
-              <CreditCard className="h-3.5 w-3.5" />
-              {t.userMenu.billing}
-            </Link>
-          </DropdownMenuItem>
+          <HiddenInApp>
+            <DropdownMenuItem asChild className="gap-2 text-sm">
+              <Link href="/billing">
+                <CreditCard className="h-3.5 w-3.5" />
+                {t.userMenu.billing}
+              </Link>
+            </DropdownMenuItem>
+          </HiddenInApp>
           <DropdownMenuItem asChild className="gap-2 text-sm">
             <Link href="/settings">
               <Settings className="h-3.5 w-3.5" />

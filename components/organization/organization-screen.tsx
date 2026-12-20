@@ -29,6 +29,7 @@ import { AiCard } from "@/components/ai/ai-card";
 import { AiFeatureGate } from "@/components/ai/ai-feature-gate";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { HiddenInApp } from "@/components/app-mode";
 
 export function OrganizationScreen() {
   const { t } = useTranslation();
@@ -295,9 +296,11 @@ function PlanCard({ detail }: { detail: OrganizationDetail }) {
 
         {/* The plan is already on this card; the billing screen adds the writes. */}
         {detail.organization.isOwner ? (
-          <Button asChild size="sm" variant="outline">
-            <Link href="/billing">{t.organization.manageBilling}</Link>
-          </Button>
+          <HiddenInApp>
+            <Button asChild size="sm" variant="outline">
+              <Link href="/billing">{t.organization.manageBilling}</Link>
+            </Button>
+          </HiddenInApp>
         ) : null}
       </CardContent>
     </Card>

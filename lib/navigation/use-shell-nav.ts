@@ -20,6 +20,7 @@ import {
   type NavLink,
   type NavSection,
 } from "./shell-links";
+import { useAppMode } from "@/lib/use-app-mode";
 
 export type ShellNav = {
   sections: NavSection[];
@@ -37,6 +38,7 @@ export function useShellNav(): ShellNav {
   const attendance = useAttendanceState();
   const directoryOrganizations = useDirectoryOrganizations();
   const aiAvailability = useAiAvailability();
+  const appMode = useAppMode();
 
   const access = {
     rolesLoading: roles.isLoading,
@@ -49,6 +51,7 @@ export function useShellNav(): ShellNav {
       roles.isOrgAdmin &&
       (isAiFeatureAvailable(aiAvailability.data, "assistant") ||
         isAiFeatureAvailable(aiAvailability.data, "aiConnections")),
+    billing: !appMode,
   };
   const sections = buildSections(t, access);
   const utility = buildUtilityLinks(t, access);

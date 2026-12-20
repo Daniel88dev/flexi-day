@@ -16,6 +16,7 @@ import { useDirectoryOrganizations, useDirectoryState } from "@/lib/api/queries"
 import { administers, holdsOffData } from "@/lib/directory/directory-access";
 import { formatDate } from "@/lib/directory/format";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /** Turned off at some point and not emptied since: what Delete all is for. */
 /** The directory switch on the Organization page. Only the owner turns it on or off. */
@@ -97,9 +98,11 @@ export function DirectoryCard({
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-muted-foreground text-xs font-semibold">{copy.planRequired}</p>
                 {data.isOwner ? (
-                  <Button asChild size="sm" variant="outline">
-                    <Link href="/billing">{copy.seePlans}</Link>
-                  </Button>
+                  <HiddenInApp>
+                    <Button asChild size="sm" variant="outline">
+                      <Link href="/billing">{copy.seePlans}</Link>
+                    </Button>
+                  </HiddenInApp>
                 ) : null}
               </div>
             ) : null}

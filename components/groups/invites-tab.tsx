@@ -25,6 +25,7 @@ import {
 import { cn } from "@/lib/utils";
 import { planLimitOrErrorMessage } from "@/lib/billing/plan-limit-error";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /**
  * Invite people by email. The code is shown alongside so an admin can pass it
@@ -112,12 +113,14 @@ export function InvitesTab({ groupId, isAdmin }: { groupId: string; isAdmin: boo
           {atMemberCap && maxMembers !== undefined ? (
             <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
               <span>{t.billing.memberLimitReached(maxMembers)}</span>
-              <Link
-                href="/billing"
-                className="text-primary font-semibold underline underline-offset-2"
-              >
-                {t.billing.upgrade}
-              </Link>
+              <HiddenInApp>
+                <Link
+                  href="/billing"
+                  className="text-primary font-semibold underline underline-offset-2"
+                >
+                  {t.billing.upgrade}
+                </Link>
+              </HiddenInApp>
             </p>
           ) : null}
           {error ? <p className="text-destructive mt-3 text-sm">{error}</p> : null}

@@ -30,6 +30,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { legalHref } from "@/lib/legal";
 import { cn } from "@/lib/utils";
 import { SelfServiceControl } from "./self-service-control";
+import { HiddenInApp } from "@/components/app-mode";
 
 // Radix Select refuses an empty item value, so "off" travels as a sentinel.
 const NO_HOLIDAY_COUNTRY = "NONE";
@@ -137,9 +138,11 @@ function AttendanceForm({
               <p className="text-muted-foreground text-sm">
                 {t.organization.attendance.paidOnlyBody}
               </p>
-              <Button asChild size="sm" variant="outline">
-                <Link href="/billing">{t.organization.attendance.seePlans}</Link>
-              </Button>
+              <HiddenInApp>
+                <Button asChild size="sm" variant="outline">
+                  <Link href="/billing">{t.organization.attendance.seePlans}</Link>
+                </Button>
+              </HiddenInApp>
             </div>
           </div>
         </CardContent>

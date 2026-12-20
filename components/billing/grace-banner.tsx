@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { useSubscription } from "@/lib/api/queries";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /**
  * App-wide strip shown while a subscription is in its grace window, or once
@@ -38,9 +39,11 @@ export function GraceBanner() {
     >
       <AlertTriangle className="h-4 w-4 shrink-0" />
       <span>{message}</span>
-      <Link href="/billing" className="font-semibold underline underline-offset-2">
-        {t.billing.graceBannerCta}
-      </Link>
+      <HiddenInApp>
+        <Link href="/billing" className="font-semibold underline underline-offset-2">
+          {t.billing.graceBannerCta}
+        </Link>
+      </HiddenInApp>
     </div>
   );
 }
