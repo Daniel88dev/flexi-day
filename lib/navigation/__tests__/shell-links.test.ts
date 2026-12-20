@@ -18,6 +18,7 @@ const member: ShellAccess = {
   attendanceOpen: false,
   directory: null,
   aiUsage: false,
+  billing: true,
 };
 const admin: ShellAccess = { ...member, administersSomething: true };
 const loading: ShellAccess = { ...admin, rolesLoading: true };
@@ -93,6 +94,13 @@ describe("buildSections", () => {
       "Calendar sync",
     ]);
     expect(labels(sections[1]!.links)).toEqual(["Organization", "Billing"]);
+  });
+
+  it("leaves Billing out of Organization inside the app's sheet", () => {
+    const sections = buildSections(en, { ...admin, billing: false });
+
+    const organization = sections.find((section) => section.id === "organization")!;
+    expect(labels(organization.links)).toEqual(["Organization"]);
   });
 
   it("adds AI usage under Organization for an org admin while an AI feature is available", () => {

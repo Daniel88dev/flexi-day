@@ -13,6 +13,7 @@ import { useSetAiConnectionsLevel } from "@/lib/api/queries";
 import { formatDate } from "@/lib/directory/format";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { HiddenInApp } from "@/components/app-mode";
 
 const LEVELS: AiConnectionsLevel[] = ["off", "read", "write"];
 
@@ -95,9 +96,11 @@ export function AiConnectionsControl({
         <div className="rounded-lg bg-[var(--surface-2)] px-4 py-3">
           <p className="text-sm">{copy.comesWithPaid}</p>
           {isOwner ? (
-            <Button asChild size="sm" variant="outline" className="mt-2">
-              <Link href="/billing">{t.aiSettings.card.seePlans}</Link>
-            </Button>
+            <HiddenInApp>
+              <Button asChild size="sm" variant="outline" className="mt-2">
+                <Link href="/billing">{t.aiSettings.card.seePlans}</Link>
+              </Button>
+            </HiddenInApp>
           ) : null}
         </div>
       ) : null}

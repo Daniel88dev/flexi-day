@@ -4,6 +4,7 @@ import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { DirectoryOrganization } from "@/lib/api/directory";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /** On every directory page while the plan fails the gate. Reads keep working. */
 export function DirectoryLapsedBanner({ organization }: { organization: DirectoryOrganization }) {
@@ -22,9 +23,11 @@ export function DirectoryLapsedBanner({ organization }: { organization: Director
         <p className="text-muted-foreground text-xs">{copy.body}</p>
       </div>
       {organization.role !== "MEMBER" ? (
-        <Button asChild size="sm" variant="outline">
-          <Link href="/billing">{copy.seePlans}</Link>
-        </Button>
+        <HiddenInApp>
+          <Button asChild size="sm" variant="outline">
+            <Link href="/billing">{copy.seePlans}</Link>
+          </Button>
+        </HiddenInApp>
       ) : null}
     </div>
   );

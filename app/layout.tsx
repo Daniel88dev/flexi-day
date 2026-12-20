@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { QueryProvider } from "@/components/query-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n/i18n-provider";
+import { AppModeGate } from "@/components/app-mode";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -51,7 +52,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <I18nProvider>
-            <QueryProvider>{children}</QueryProvider>
+            <QueryProvider>
+              <AppModeGate>{children}</AppModeGate>
+            </QueryProvider>
           </I18nProvider>
         </ThemeProvider>
       </body>

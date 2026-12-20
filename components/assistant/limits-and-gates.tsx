@@ -10,6 +10,7 @@ import {
   type WeeklyLimitState,
 } from "@/lib/api/assistant";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /**
  * From 80% of the Weekly limit, under the composer: a bar at the true ratio and
@@ -127,11 +128,13 @@ export function UpgradeGate({ organization }: { organization: AssistantOrganizat
           <li key={point}>{point}</li>
         ))}
       </ul>
-      <div className="mt-4">
-        <Button asChild size="sm">
-          <Link href="/billing/">{copy.cta}</Link>
-        </Button>
-      </div>
+      <HiddenInApp>
+        <div className="mt-4">
+          <Button asChild size="sm">
+            <Link href="/billing/">{copy.cta}</Link>
+          </Button>
+        </div>
+      </HiddenInApp>
       <p className="mt-3 text-[12.5px]" style={{ color: "var(--text-faint)" }}>
         {copy.onlyYou}
       </p>

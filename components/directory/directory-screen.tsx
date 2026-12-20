@@ -13,6 +13,7 @@ import { useDirectoryOrganizations } from "@/lib/api/queries";
 import { directoryHome } from "@/lib/directory/directory-access";
 import { organizationHref } from "@/lib/directory/routes";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 /**
  * The directory page: the list of the Directory organization the link names,
@@ -68,9 +69,11 @@ function DirectoryUpsell() {
           ))}
         </ul>
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild>
-            <Link href="/billing">{t.directory.seePlans}</Link>
-          </Button>
+          <HiddenInApp>
+            <Button asChild>
+              <Link href="/billing">{t.directory.seePlans}</Link>
+            </Button>
+          </HiddenInApp>
           <span className="text-muted-foreground text-xs">{t.directory.planNote}</span>
         </div>
       </CardContent>

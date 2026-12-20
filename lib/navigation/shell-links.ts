@@ -51,6 +51,8 @@ export type ShellAccess = {
   directory: DirectoryNavEntry | null;
   /** The viewer is an org admin and an AI feature is available to them. */
   aiUsage: boolean;
+  /** Billing may be linked: false inside the iPhone app's web sheet (App Review 3.1.1(a)). */
+  billing: boolean;
 };
 
 export const BOTTOM_BAR_CLOCK_INDEX = 2;
@@ -120,7 +122,9 @@ export function buildSections(t: Dictionary, access: ShellAccess): NavSection[] 
       links: admin
         ? [
             { href: "/organization", label: t.nav.organization, icon: Building2 },
-            { href: "/billing", label: t.nav.billing, icon: CreditCard },
+            ...(access.billing
+              ? [{ href: "/billing", label: t.nav.billing, icon: CreditCard }]
+              : []),
             ...(access.aiUsage
               ? [{ href: "/ai-usage", label: t.nav.aiUsage, icon: Sparkles }]
               : []),

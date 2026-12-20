@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useCreateGroup, useSubscription } from "@/lib/api/queries";
 import { planLimitFromError } from "@/lib/billing/plan-limit-error";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { HiddenInApp } from "@/components/app-mode";
 
 export function CreateGroupForm() {
   const { t } = useTranslation();
@@ -100,9 +101,11 @@ export function CreateGroupForm() {
         <p className="text-destructive flex flex-wrap items-center gap-2 text-sm">
           <span>{createError.message}</span>
           {createError.isPlanLimit ? (
-            <Link href="/billing" className="text-primary font-semibold underline">
-              {t.billing.upgrade}
-            </Link>
+            <HiddenInApp>
+              <Link href="/billing" className="text-primary font-semibold underline">
+                {t.billing.upgrade}
+              </Link>
+            </HiddenInApp>
           ) : null}
         </p>
       ) : null}
@@ -116,12 +119,14 @@ export function CreateGroupForm() {
           <Button type="submit" disabled>
             {t.groups.create}
           </Button>
-          <Button asChild size="sm" variant="outline" className="gap-1.5">
-            <Link href="/billing">
-              <Sparkles className="h-3.5 w-3.5" />
-              {t.billing.upgrade}
-            </Link>
-          </Button>
+          <HiddenInApp>
+            <Button asChild size="sm" variant="outline" className="gap-1.5">
+              <Link href="/billing">
+                <Sparkles className="h-3.5 w-3.5" />
+                {t.billing.upgrade}
+              </Link>
+            </Button>
+          </HiddenInApp>
         </div>
       ) : (
         <Button type="submit" disabled={createGroup.isPending || !groupName}>
